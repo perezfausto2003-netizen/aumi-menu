@@ -134,7 +134,13 @@ legend{padding:0;margin-bottom:10px}
 .acor summary::-webkit-details-marker{display:none}
 .acor summary::after{content:"+";font:400 26px/1 var(--sans)}
 .acor [open] summary::after{content:"−"}
-.acor details p{padding:0 30px 18px 0;color:var(--azul2)}
+.resp{display:grid;gap:10px;padding:0 0 20px;color:var(--azul2)}
+.resp b{color:var(--azul);font-weight:600}
+.puntos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.puntos li{position:relative;padding-left:18px;line-height:1.4}
+.puntos li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--azul)}
+.resp .precios li{padding:9px 0}.resp .precios li:first-child{padding-top:2px}.resp .precios li:last-child{border:0}
+.resp .precios span:last-child{color:var(--azul)}
 .alias{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--arena);border-radius:16px;padding:14px 16px}
 .alias small{display:block;font-size:var(--apoyo);color:var(--azul2)}
 .alias b{font-size:var(--destacado);user-select:all}
@@ -310,12 +316,12 @@ label.mp,label.zona{cursor:pointer}
 
 /* Solo informan: sin tarjeta ni sombra, para que no parezcan botones */
 .acepta,.precios{list-style:none;margin:0;padding:0}
-.acepta{display:flex;flex-wrap:wrap;gap:8px 10px}
-.acepta li{display:flex;align-items:center;gap:5px;font-size:var(--apoyo);font-weight:600}
-.acepta .ic{width:22px;height:22px;border-radius:7px}
-.acepta .ic svg{width:14px;height:14px}
-.acepta .l-mp svg{width:19px;height:14px}
-@media(min-width:700px){.acepta{gap:10px 22px}.acepta li{gap:8px}}
+.acepta{display:grid;gap:10px}
+.acepta li{display:flex;align-items:center;gap:10px;font-size:var(--cuerpo);font-weight:600}
+.acepta .ic{width:26px;height:26px;border-radius:8px}
+.acepta .ic svg{width:16px;height:16px}
+.acepta .l-mp svg{width:22px;height:16px}
+@media(min-width:700px){.acepta{display:flex;flex-wrap:wrap;gap:10px 22px}.acepta li{gap:8px}}
 .info-pago{display:grid;gap:10px;margin-top:10px;padding:16px 0;border-block:1px solid var(--linea)}
 .info-pago h3{margin:0;font-size:var(--cuerpo);font-weight:600}
 .precios li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid var(--linea)}

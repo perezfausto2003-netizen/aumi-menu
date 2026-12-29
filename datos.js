@@ -24,11 +24,19 @@ const AUMI = {
       { foto: "img/box-plato.jpg", alt: "Plato con mini cookies y la tarjeta de AUMI" },
       { foto: "img/dip-nutella.jpg", video: "vid/salsa-nutella.mp4", alt: "Video: mini cookie mojada en Nutella" },
     ],
-    // desplegables de la ficha
+    // desplegables de la ficha. Cada renglón entre comillas va aparte; los que empiezan con "- " salen como puntos
     info: [
-      { p: "Qué trae", r: "10 mini cookies estilo New York y 1 salsa a elección. Cada box tiene 20 g de proteína." },
-      { p: "Ingredientes y alérgenos", r: "Harina de avena, de trigo y de almendra, proteína en polvo, huevo, leche, azúcar mascabo y chocolate, entre otros. Contiene gluten, frutos secos, huevo y leche. Si tenés alguna alergia, consultanos antes de pedir." },
-      { p: "Cómo guardarlas", r: "Duran 2 días desde que se hornean. Guardalas en su caja, en un lugar fresco y sin humedad. Lo ideal es comerlas en el momento." },
+      { p: "Qué trae", r: ["- 10 mini cookies estilo New York", "- 1 salsa a elección", "- 20 g de proteína por box"] },
+      { p: "Ingredientes y alérgenos", r: [
+        "Llevan, entre otros:",
+        "- Harina de avena, de trigo y de almendra",
+        "- Proteína en polvo",
+        "- Huevo y leche",
+        "- Azúcar mascabo y chocolate",
+        "*Contiene gluten, frutos secos, huevo y leche.*",
+        "Si tenés alguna alergia, consultanos antes de pedir.",
+      ] },
+      { p: "Cómo guardarlas", r: ["- Duran 2 días desde que se hornean", "- Guardalas en su caja, en un lugar fresco y sin humedad", "- Lo ideal es comerlas en el momento"] },
     ],
     salsasIncluidas: 1,         // cuántas salsas trae cada box
     disponible: true,
@@ -57,14 +65,20 @@ const AUMI = {
     titular: "Agustin Damian Romero",
   },
 
-  // {salsas}, {zonas}, {retiro} y {horario} se completan solos con los datos de arriba
+  // {salsas} y {zonas} arman solos la lista con precios; {retiro}, {horario} y {alias} se completan con los datos de arriba
   preguntas: [
-    { p: "¿Puedo sumar más salsas?", r: "Sí, todas las que quieras: {salsas}. Se agregan en el paso siguiente." },
-    { p: "¿A dónde llegan y cuánto sale el envío?", r: "{zonas}. ¿Estás en otra zona? Escribinos y te decimos." },
-    { p: "¿Puedo retirarlo?", r: "Sí, sin costo, en {retiro}, {horario} hs." },
-    { p: "¿Cuándo llega mi pedido?", r: "Entregamos {horario} hs. Cuando completás el pedido te escribimos por WhatsApp para confirmarlo y coordinar el día." },
-    { p: "¿Cómo funciona la tarjeta de sellos?", r: "La guardás gratis en tu celular y arrancás con 1 sello de regalo. Cada box suma 1 sello. Con 5 tenés 50% en una box, sin salsas extra ni envío. Con 10 te llevás una box gratis con su salsa: solo pagás el envío, o la retirás sin costo." },
-    { p: "¿Cómo pago?", r: "Por transferencia o Mercado Pago al alias Aumi05, o en efectivo. Si transferís, tenés que mandarnos la captura del comprobante por WhatsApp." },
+    { p: "¿Puedo sumar más salsas?", r: ["Sí, todas las que quieras. Se agregan en el paso siguiente.", "{salsas}"] },
+    { p: "¿A dónde llegan y cuánto sale el envío?", r: ["{zonas}", "¿Estás en otra zona? Escribinos y te decimos."] },
+    { p: "¿Puedo retirarlo?", r: ["Sí, sin costo.", "- Dónde: {retiro}", "- Horario: {horario} hs"] },
+    { p: "¿Cuándo llega mi pedido?", r: ["- Entregamos {horario} hs", "- Cuando completás el pedido, te escribimos por WhatsApp para confirmarlo y coordinar el día"] },
+    { p: "¿Cómo funciona la tarjeta de sellos?", r: [
+      "La guardás gratis en tu celular.",
+      "- Arrancás con 1 sello de regalo",
+      "- Cada box suma 1 sello",
+      "- Con 5 sellos: 50% en una box, sin salsas extra ni envío",
+      "- Con 10 sellos: una box gratis con su salsa. Solo pagás el envío, o la retirás sin costo",
+    ] },
+    { p: "¿Cómo pago?", r: ["- Mercado Pago o transferencia, al alias {alias}", "- Efectivo", "Si transferís, mandanos la captura del comprobante por WhatsApp."] },
   ],
 
   // base de pedidos (Supabase). Vacío = modo prueba, los pedidos no llegan al panel de otro celular

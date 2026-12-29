@@ -89,8 +89,11 @@ mini(0);
 $("#gal").addEventListener("scroll", (e) => mini(Math.round(e.target.scrollLeft / e.target.clientWidth)), { passive: true });
 $("#minis").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) $("#gal").scrollTo({ left: b.dataset.n * $("#gal").clientWidth, behavior: quieto ? "auto" : "smooth" }); });
 
-const auto = (t) => t.replace("{salsas}", salsas.map((s) => `${s.nombre} ${plata(s.precio)}`).join(", ")).replace("{zonas}", AUMI.zonas.map((z) => `${z.nombre} ${plata(z.precio)}`).join(", ")).replace("{retiro}", AUMI.retiro).replace("{horario}", AUMI.horario);
-const acordeon = (xs) => xs.map((x) => `<details><summary>${x.p}</summary><p>${auto(x.r)}</p></details>`).join("");
+// Respuestas: un renglón por dato. "- " arma puntos, "*...*" destaca, {salsas} y {zonas} arman la lista con precios
+const precios = (l) => `<ul class="precios">${l.map((x) => `<li><span>${x.nombre}</span><span>${plata(x.precio)}</span></li>`).join("")}</ul>`;
+const auto = (t) => t.replace("{retiro}", AUMI.retiro).replace("{horario}", AUMI.horario).replace("{alias}", pagos.alias).replace(/^\*(.+)\*$/, "<b>$1</b>");
+const respuesta = (r) => [].concat(r).map((t) => t === "{salsas}" ? precios(salsas) : t === "{zonas}" ? precios(AUMI.zonas) : t.startsWith("- ") ? `<li>${auto(t.slice(2))}</li>` : `<p>${auto(t)}</p>`).join("").replace(/(?:<li>(?:(?!<\/li>|<span>).)*<\/li>)+/g, (l) => (l.includes("<span>") ? l : `<ul class="puntos">${l}</ul>`));
+const acordeon = (xs) => xs.map((x) => `<details><summary>${x.p}</summary><div class="resp">${respuesta(x.r)}</div></details>`).join("");
 $("#info").innerHTML = acordeon(box.info);
 $("#faq").innerHTML = acordeon(AUMI.preguntas);
 $$("[data-medios]").forEach((m) => (m.innerHTML = pagos.medios.map((x) => `<li>${icPago(x)}${x}</li>`).join("")));
