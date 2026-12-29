@@ -69,3 +69,20 @@ fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:600;padding:
 #movs b{display:block;overflow-wrap:anywhere}#movs small{font-size:15px;color:var(--azul2)}
 #movs .ingreso{color:#1f6b3d}#movs .egreso{color:#a3231c}
 .borrar{grid-column:2;justify-self:end;font-size:15px;color:var(--azul2);padding:0;text-decoration:underline;text-underline-offset:4px}
+
+/* Computadora: pedidos a la izquierda y caja siempre a la vista a la derecha */
+@media(min-width:1000px){
+header{padding:12px max(32px,calc((100% - 1376px)/2))}
+.logo{width:136px}
+main{max-width:1440px;padding:28px 32px 60px}
+#login{max-width:460px;margin:auto}
+#lista:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 32px;align-items:start}
+#lista>*{grid-column:1}
+#lista>#caja{grid-column:2;grid-row:1/9;position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin}
+.tabs{grid-template-columns:1fr 1fr;width:min(100%,460px)}
+.tabs [data-t="2"]{display:none}
+#pedidos{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start}
+#pedidos .vacio{grid-column:1/-1;border:1.5px dashed var(--linea);border-radius:20px;padding:90px 20px;margin:0}
+article{margin:0}
+.btn:hover{background:#1a3568}.btn.borde:hover{background:var(--arena)}
+}

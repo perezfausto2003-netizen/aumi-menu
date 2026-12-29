@@ -3,6 +3,20 @@ const plata = (n) => "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const ETAPAS = ["Sin confirmar", "Recibido", "Preparando", "En camino", "Entregado", "Cancelado"];
 const SIG = ["Marcar como confirmado", "Empezar a preparar", "Salió para la entrega", "Marcar entregado"];
 let datos = [], tab = 0, ocupado = false;
+const ancha = matchMedia("(min-width:1000px)"); // en computadora la caja se ve siempre
+const verCaja = () => tab === 2 || ancha.matches;
+
+// Suena cuando entra un pedido nuevo, con el panel abierto. El navegador pide un toque previo para dejar sonar
+let audio, vistos = null;
+document.addEventListener("pointerdown", () => { try { audio ||= new AudioContext(); audio.resume(); } catch {} });
+function sonar() {
+  if (audio?.state !== "running") return;
+  [660, 880, 1100].forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.18;
+    o.frequency.value = f; g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.4);
+  });
+}
 
 // Los datos los escribe el cliente: siempre entran como texto, nunca como HTML
 const el = (tag, clase, ...hijos) => { const e = document.createElement(tag); if (clase) e.className = clase; e.append(...hijos); return e; };
@@ -35,7 +49,8 @@ function tarjeta(p) {
   return a;
 }
 function pintar() {
-  $("#pedidos").hidden = tab === 2; $("#caja").hidden = tab !== 2;
+  if (ancha.matches && tab === 2) return $('[data-t="0"]').click();
+  $("#pedidos").hidden = tab === 2; $("#caja").hidden = !verCaja();
   const curso = datos.filter((p) => p.etapa < 4), ver = tab ? datos.filter((p) => p.etapa > 3) : curso, nuevos = datos.filter((p) => !p.etapa).length;
   $("#c0").textContent = curso.length ? `(${curso.length})` : "";
   document.title = (nuevos ? `(${nuevos}) ` : "") + "AUMI · Pedidos";
@@ -45,7 +60,9 @@ async function traer() {
   if (!Base.hayS() || document.hidden || ocupado) return;
   try {
     const n = await Base.listar();
-    if (tab === 2) await traerCaja();
+    if (vistos && n.some((p) => !vistos.has(p.id))) sonar();
+    vistos = new Set(n.map((p) => p.id));
+    if (verCaja()) await traerCaja();
     $("#red").textContent = "";
     if (JSON.stringify(n) !== JSON.stringify(datos) || !$("#pedidos").firstChild) { datos = n; pintar(); }
   } catch (e) {
@@ -59,7 +76,8 @@ async function cambiar(p, c) {
   let mal = "";
   try { await Base.marcar(p.id, c); Object.assign(p, c); } catch { mal = "No se guardó el cambio. Probá de nuevo."; }
   ocupado = false; pintar();
-  $("#red").textContent = mal;
+  if (!mal && verCaja()) await traer();
+  if (mal) $("#red").textContent = mal;
 }
 function mostrar() {
   const s = Base.hayS();
@@ -68,7 +86,7 @@ function mostrar() {
   if (Base.prueba) { $("#campos").hidden = true; $("#entrar").textContent = "Entrar en modo prueba"; $("#login").noValidate = true; }
   if (s) traer();
 }
-function salir() { Base.salir(); datos = []; $("#pedidos").replaceChildren(); $("#movs").replaceChildren(); $("#mov").hidden = true; mostrar(); }
+function salir() { Base.salir(); datos = []; vistos = null; $("#pedidos").replaceChildren(); $("#movs").replaceChildren(); $("#mov").hidden = true; mostrar(); }
 
 // ── Caja ── los pedidos pagados entran solos; el resto se carga a mano
 let periodo = "hoy", tipo = "ingreso", guardando = false;
@@ -135,6 +153,7 @@ $("#login").onsubmit = async (e) => {
   $("#entrar").disabled = false;
 };
 document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { tab = +b.dataset.t; document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b)); pintar(); if (tab === 2) traer(); }));
+ancha.addEventListener("change", () => { pintar(); traer(); });
 setInterval(traer, 15000);
 document.addEventListener("visibilitychange", traer);
 mostrar();
