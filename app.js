@@ -54,6 +54,13 @@ if (AUMI.aviso) { $("#aviso").textContent = AUMI.aviso; $("#aviso").hidden = fal
 
 // ── Reseñas ──
 $("#resena").href = AUMI.resenasGoogle || wa("¡Hola AUMI! Les dejo mi reseña: ");
+// En computadora el cuadro de Google se abre en una ventanita y el menú queda atrás; en el celular, en otra pestaña
+["#resena", "#e-res"].forEach((q) => $(q).addEventListener("click", (e) => {
+  if (!AUMI.resenasGoogle || !matchMedia("(min-width:960px)").matches) return;
+  const w = 560, h = 720, x = screenX + (outerWidth - w) / 2, y = screenY + (outerHeight - h) / 2;
+  const v = open(AUMI.resenasGoogle, "resena-aumi", `popup,width=${w},height=${h},left=${x},top=${y}`);
+  if (v) { v.focus(); e.preventDefault(); }
+}));
 $("#resena-t").textContent = AUMI.resenasGoogle ? "Opinar en Google" : "Dejar mi reseña";
 if (resenas.length) {
   $("#lista-resenas").hidden = false;
