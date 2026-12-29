@@ -292,3 +292,13 @@ label.mp,label.zona{cursor:pointer}
 /* Pantallas grandes: todo un poco más grande */
 @media(min-width:1340px){.app{zoom:1.1}.vista,.panel{min-height:calc(91dvh - 90px)}}
 @media(min-width:960px) and (max-width:1199px){.tarj.baja b{font-size:40px}.tarj.baja .t{font-size:16px}.tarj.baja .pill{font-size:16px;padding:12px 14px}}
+
+/* Celulares muy angostos */
+@media(max-width:350px){
+.cuerpo{grid-template-columns:minmax(0,1fr);padding-inline:14px}
+.op{gap:7px;padding:7px;font-size:14px;overflow-wrap:anywhere}
+.op img{width:32px;height:32px}
+.tj{min-width:0;padding-inline:10px;gap:8px}
+.tarj .t{font-size:13px}.pill{font-size:14px;padding:9px 11px}
+.tj .tx{min-width:0}.tj .tx *{font-size:13px}
+}
