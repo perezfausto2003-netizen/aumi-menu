@@ -253,7 +253,7 @@ $("#pedido").addEventListener("submit", async (e) => {
   if (!est.zona.retiro && !$("#dir").value.trim()) return marcar("#e-ped", "Escribí la dirección de entrega.", "#dir");
   if (!$("#nom").value.trim()) return marcar("#e-ped", "Escribí tu nombre.", "#nom");
   const tel = celular($("#tel").value);
-  if (!tel) return marcar("#e-ped", "Escribí tu WhatsApp completo, con código de área. Por ejemplo: 221 498 5429.", "#tel");
+  if (!tel) return marcar("#e-ped", "Escribí tu WhatsApp completo, con código de área. Por ejemplo: 221 555 1234.", "#tel");
   if (!est.pago) return marcar("#e-ped", "Elegí cómo querés pagar.", "#pagos-op input");
   enviando = true;
   $("#p-env").textContent = "Enviando tu pedido";

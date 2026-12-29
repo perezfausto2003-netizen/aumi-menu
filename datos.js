@@ -3,7 +3,7 @@
 //  Los precios van sin puntos ni signo $: 13000 = $13.000
 // ─────────────────────────────────────────────────────────────
 const AUMI = {
-  whatsapp: "5492214985429",
+  whatsapp: "5492214958060",
   instagram: "aumi.ok",
   resenasGoogle: "https://g.page/r/CdFuBIasA_cqEBM/review",            // link de "Pedir opiniones" de la ficha de Google. Vacío = el botón abre WhatsApp
   tarjeta: "https://tanteado.com.ar/c/aumi-cookies", // tarjeta de sellos. Vacío = no se muestra
