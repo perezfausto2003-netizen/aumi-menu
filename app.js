@@ -1,3 +1,5 @@
+(async () => {
+await Promise.race([Base.ajustes().then(aplicarAjustes).catch(() => {}), new Promise((r) => setTimeout(r, 2500))]); // si no responde, valen los de datos.js
 const $ = (s, r = document) => r.querySelector(s);
 const ic = (id) => `<span class="ic ${id}"><svg aria-hidden="true"><use href="#${id}"/></svg></span>`;
 const icPago = (x) => ic(/mercado pago/i.test(x) ? "l-mp" : /transf/i.test(x) ? "i-banco" : "i-billete");
@@ -252,6 +254,13 @@ $("#pedido").addEventListener("submit", async (e) => {
   if (!est.pago) return marcar("#e-ped", "Elegí cómo querés pagar.", "#pagos-op input");
   enviando = true;
   $("#p-env").textContent = "Enviando tu pedido";
+  // puede haberse agotado algo mientras elegía
+  const a = await Base.ajustes().catch(() => null);
+  const falta = a?.box?.disponible === false ? "la box" : salsas.find((s) => a?.salsas?.[s.id]?.disponible === false && (est.ext[s.id] || est.inc.includes(s.id)))?.nombre;
+  if (falta) {
+    enviando = false; $("#p-env").textContent = "Completar pedido";
+    return marcar("#e-ped", falta === "la box" ? "Se nos agotó la box por ahora. Escribinos por WhatsApp y te avisamos cuando haya." : `Se nos agotó ${falta}. Volvé a "Cambiar salsas" o "Cambiar box" y elegí otra.`, "#zonas-op input");
+  }
   const nombre = $("#nom").value.trim(), transf = conAlias(est.pago);
   const detalle = [...renglones().map(([a, b, sub], i) => `${a}${i < 1 ? ` (${incluidas().join(", ")})` : sub ? " extra" : ""}: ${b}`)].join("\n");
   // si la base no responde, el pedido sale igual por WhatsApp, sin seguimiento
@@ -275,3 +284,4 @@ const mira = new IntersectionObserver((xs) => xs.forEach((x) => (x.isIntersectin
 $$(".salsa video, .tarj video, .gal video, .aro video").forEach((v) => mira.observe(v));
 pintarIncluidas();
 ir();
+})();

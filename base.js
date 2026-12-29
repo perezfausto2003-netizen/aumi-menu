@@ -1,3 +1,11 @@
+// Precios, stock y cartel que AUMI cambia desde el panel: pisan los de datos.js
+function aplicarAjustes(a) {
+  const n = (x, si) => (Number.isInteger(x) && x >= 0 ? x : si), sn = (x, si) => (typeof x === "boolean" ? x : si);
+  if (!a || typeof a !== "object") return;
+  for (const x of [AUMI.box, ...AUMI.salsas]) { const c = x === AUMI.box ? a.box : a.salsas?.[x.id]; x.precio = n(c?.precio, x.precio); x.disponible = sn(c?.disponible, x.disponible); }
+  AUMI.zonas.forEach((z) => (z.precio = n(a.zonas?.[z.nombre], z.precio)));
+  if (typeof a.aviso === "string") AUMI.aviso = a.aviso;
+}
 // Conexión con la base de pedidos. Sin AUMI.base.url funciona en modo prueba: guarda solo en este navegador.
 const Base = (() => {
   const { url, clavePublica } = AUMI.base, prueba = !url;
@@ -31,7 +39,8 @@ const Base = (() => {
     crear: async (p) => { const l = leer(P) || [], x = { ...p, id: crypto.randomUUID(), clave: crypto.randomUUID(), n: "AU-" + (1001 + l.length), creado: new Date().toISOString(), etapa: 0, pagado: false }; grabar(P, [x, ...l]); return { n: x.n, clave: x.clave }; },
     ver: async (c) => (leer(P) || []).find((x) => x.clave === c) || null,
     hayS: () => !!leer(S), entrar: async () => grabar(S, { prueba: 1 }), salir: () => grabar(S, null),
-    listar: async () => leer(P) || [],
+    listar: async () => leer(P) || [], historial: async () => leer(P) || [],
+    ajustes: async () => leer("aumi-ajustes"), ajustar: async (d) => grabar("aumi-ajustes", d),
     marcar: async (id, c) => {
       const l = (leer(P) || []).map((x) => (x.id === id ? { ...x, ...c } : x)), p = l.find((x) => x.id === id), k = leer(K) || [], va = p.pagado && p.etapa !== 5;
       grabar(P, l);
@@ -52,7 +61,18 @@ const Base = (() => {
     hayS: () => !!leer(S),
     entrar: async (email, password) => { sesionDe(await pedir("/auth/v1/token?grant_type=password", { cuerpo: { email, password } })); },
     salir: () => grabar(S, null),
-    listar: async () => pedir("/rest/v1/pedidos?select=*&order=creado.desc&limit=100", { metodo: "GET", token: await token() }),
+    listar: async () => pedir("/rest/v1/pedidos?select=*&order=creado.desc&limit=300", { metodo: "GET", token: await token() }),
+    // todos los pedidos, de a 1000, para clientes y ventas
+    historial: async () => {
+      const t = await token(), todos = [];
+      for (let i = 0; ; i += 1000) {
+        const l = await pedir(`/rest/v1/pedidos?select=*&order=creado.desc,id&limit=1000&offset=${i}`, { metodo: "GET", token: t });
+        todos.push(...l);
+        if (l.length < 1000) return todos;
+      }
+    },
+    ajustes: async () => (await pedir("/rest/v1/ajustes?select=datos", { metodo: "GET" }))[0]?.datos,
+    ajustar: async (datos) => pedir("/rest/v1/ajustes?id=eq.true", { metodo: "PATCH", cuerpo: { datos }, token: await token() }),
     marcar: async (id, c) => pedir(`/rest/v1/pedidos?id=eq.${id}`, { metodo: "PATCH", cuerpo: c, token: await token() }),
     // caja: [totales, movimientos del período]
     caja: async (desde) => {
