@@ -77,7 +77,7 @@ if (resenas.length) {
 const contador = (id, nombre) => `<button type="button" data-id="${id}" data-d="-1" aria-label="Quitar ${nombre}">−</button><output>0</output><button type="button" data-id="${id}" data-d="1" aria-label="Agregar ${nombre}">+</button>`;
 $("#cant-box").innerHTML = contador("box", "box");
 $("#extras").innerHTML = salsas.map((s) => `<article class="salsa" data-s="${s.id}"><div class="v"><video src="${s.video}" poster="${s.dip}" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>${s.nombre}<span>${plata(s.precio)}</span></h3>${s.disponible ? `<div class="cant">${contador(s.id, s.nombre)}</div>` : "<p>Sin stock</p>"}</article>`).join("");
-$("#zlista").innerHTML = zonas.map((z) => `<li class="zona${z.retiro ? " ancha" : ""}"><span>${z.retiro ? `Retiro en ${AUMI.retiro}` : z.nombre}</span><span>${costo(z)}</span></li>`).join("");
+$("#zlista").innerHTML = zonas.map((z) => `<li><span>${z.retiro ? `Retiro en ${AUMI.retiro}` : z.nombre}</span><span>${costo(z)}</span></li>`).join("");
 $("#z-hora").textContent = `Entregas y retiros ${AUMI.horario} hs. El día lo coordinamos por WhatsApp.`;
 $("#zonas-op .zs").insertAdjacentHTML("beforeend", zonas.map((z, i) => `<label class="zona${z.retiro ? " ancha" : ""}"><input type="radio" name="zona" value="${i}"><span>${z.nombre}</span><span>${costo(z)}</span></label>`).join(""));
 
@@ -93,7 +93,7 @@ const auto = (t) => t.replace("{salsas}", salsas.map((s) => `${s.nombre} ${plata
 const acordeon = (xs) => xs.map((x) => `<details><summary>${x.p}</summary><p>${auto(x.r)}</p></details>`).join("");
 $("#info").innerHTML = acordeon(box.info);
 $("#faq").innerHTML = acordeon(AUMI.preguntas);
-$$("[data-medios]").forEach((m) => (m.innerHTML = pagos.medios.map((x) => `<span class="mp">${icPago(x)}${x}</span>`).join("")));
+$$("[data-medios]").forEach((m) => (m.innerHTML = pagos.medios.map((x) => `<li>${icPago(x)}${x}</li>`).join("")));
 $$("[data-alias]").forEach((a) => (a.innerHTML = pagos.alias ? `<div class="alias"><p><small>Alias</small><b>${pagos.alias}</b><small>A nombre de ${pagos.titular}</small></p><button type="button" class="copiar" aria-live="polite">Copiar</button></div>` : ""));
 $("#pagos-op .medios").insertAdjacentHTML("beforeend", pagos.medios.map((x, i) => `<label class="mp"><input type="radio" name="pago" value="${i}">${icPago(x)}${x}</label>`).join(""));
 $("#pagos-op").addEventListener("change", (e) => { est.pago = pagos.medios[e.target.value]; $("#e-ped").textContent = "";

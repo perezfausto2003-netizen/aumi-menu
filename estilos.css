@@ -308,6 +308,19 @@ label.mp,label.zona{cursor:pointer}
 .seg .cab p{font-size:var(--cuerpo);color:var(--azul2)}
 @media(min-width:960px){.marca p{font-size:var(--subtitulo)}.tit b{font-size:var(--subtitulo)}}
 
+/* Solo informan: sin tarjeta ni sombra, para que no parezcan botones */
+.acepta,.precios{list-style:none;margin:0;padding:0}
+.acepta{display:flex;flex-wrap:wrap;gap:8px 10px}
+.acepta li{display:flex;align-items:center;gap:5px;font-size:var(--apoyo);font-weight:600}
+.acepta .ic{width:22px;height:22px;border-radius:7px}
+.acepta .ic svg{width:14px;height:14px}
+.acepta .l-mp svg{width:19px;height:14px}
+@media(min-width:700px){.acepta{gap:10px 22px}.acepta li{gap:8px}}
+.info-pago{display:grid;gap:10px;margin-top:10px;padding:16px 0;border-block:1px solid var(--linea)}
+.info-pago h3{margin:0;font-size:var(--cuerpo);font-weight:600}
+.precios li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.precios span:last-child{font-weight:700;white-space:nowrap}
+
 /* Celulares muy angostos */
 @media(max-width:350px){
 :root{--titulo:32px;--subtitulo:23px;--destacado:18px;--cuerpo:15px;--apoyo:13px}
