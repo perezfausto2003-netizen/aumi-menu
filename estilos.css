@@ -326,6 +326,8 @@ label.mp,label.zona{cursor:pointer}
 .acepta .l-mp svg{width:22px;height:16px}
 @media(min-width:700px){.acepta{display:flex;flex-wrap:wrap;gap:10px 22px}.acepta li{gap:8px}}
 .info-pago{display:grid;gap:10px;margin-top:10px;padding:16px 0;border-block:1px solid var(--linea)}
+.info-pago.dias{border-bottom:0;padding-bottom:6px;gap:4px}.dias+.info-pago{margin-top:0}
+.dias .precios li{padding:7px 0;border:0}
 .info-pago h3{margin:0;font-size:var(--cuerpo);font-weight:600}
 .precios li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:12px 0;border-bottom:1px solid var(--linea)}
 .precios span:last-child{font-weight:700;white-space:nowrap}

@@ -7,7 +7,9 @@ const AUMI = {
   instagram: "aumi.ok",
   resenasGoogle: "https://g.page/r/CdFuBIasA_cqEBM/review",            // link de "Pedir opiniones" de la ficha de Google. Vacío = el botón abre WhatsApp
   tarjeta: "https://tanteado.com.ar/c/aumi-cookies", // tarjeta de sellos. Vacío = no se muestra
-  horario: "de 12 a 17:30",
+  horario: "de 13:00 a 17:30",  // entregas y retiros
+  dias: "martes a domingo",
+  semana: [["Lunes", "Cerrado"], ["Martes a domingo", "13:00 a 17:30"]], // lo que se ve al pedir la box
   retiro: "423 bis y calle 15 (casa de 2 pisos)",     // vacío = no se ofrece retirar
   aviso: "",                    // cartel arriba de todo. Ej: "Hoy no entregamos, volvemos el jueves"
 
@@ -65,15 +67,14 @@ const AUMI = {
     titular: "Agustin Damian Romero",
   },
 
-  // {salsas} y {zonas} arman solos la lista con precios; {retiro}, {horario} y {alias} se completan con los datos de arriba
+  // {salsas} y {zonas} arman solos la lista con precios; {retiro}, {dias}, {horario} y {alias} se completan con los datos de arriba
   preguntas: [
     { p: "¿Puedo sumar más salsas?", r: ["Sí, todas las que quieras. Se agregan en el paso siguiente.", "{salsas}"] },
     { p: "¿A dónde llegan y cuánto sale el envío?", r: ["{zonas}", "¿Estás en otra zona? Escribinos y te decimos."] },
-    { p: "¿Puedo retirarlo?", r: ["Sí, sin costo.", "- Dónde: {retiro}", "- Horario: {horario} hs"] },
-    { p: "¿Cuándo llega mi pedido?", r: ["- Entregamos {horario} hs", "- Cuando completás el pedido, te escribimos por WhatsApp para confirmarlo y coordinar el día"] },
+    { p: "¿Puedo retirarlo?", r: ["Sí, sin costo.", "- Dónde: {retiro}", "- Días: {dias}. Lunes cerrado", "- Horario: {horario} hs"] },
+    { p: "¿Cuándo llega mi pedido?", r: ["- Entregamos de {dias}, {horario} hs", "- Lunes cerrado", "- Cuando completás el pedido, te escribimos por WhatsApp para confirmarlo y coordinar el día"] },
     { p: "¿Cómo funciona la tarjeta de sellos?", r: [
       "La guardás gratis en tu celular.",
-      "- Arrancás con 1 sello de regalo",
       "- Cada box suma 1 sello",
       "- Con 5 sellos: 50% en una box, sin salsas extra ni envío",
       "- Con 10 sellos: una box gratis con su salsa. Solo pagás el envío, o la retirás sin costo",

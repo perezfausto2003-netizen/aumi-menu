@@ -78,7 +78,8 @@ const contador = (id, nombre) => `<button type="button" data-id="${id}" data-d="
 $("#cant-box").innerHTML = contador("box", "box");
 $("#extras").innerHTML = salsas.map((s) => `<article class="salsa" data-s="${s.id}"><div class="v"><video src="${s.video}" poster="${s.dip}" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>${s.nombre}<span>${plata(s.precio)}</span></h3>${s.disponible ? `<div class="cant">${contador(s.id, s.nombre)}</div>` : "<p>Sin stock</p>"}</article>`).join("");
 $("#zlista").innerHTML = zonas.map((z) => `<li><span>${z.retiro ? `Retiro en ${AUMI.retiro}` : z.nombre}</span><span>${costo(z)}</span></li>`).join("");
-$("#z-hora").textContent = `Entregas y retiros ${AUMI.horario} hs. El día lo coordinamos por WhatsApp.`;
+$("#b-dias").innerHTML = AUMI.semana.map(([d, h]) => `<li><span>${d}</span><span>${h}</span></li>`).join("");
+$("#z-hora").textContent = `Entregas y retiros de ${AUMI.dias}, ${AUMI.horario} hs. Lunes cerrado. El día lo coordinamos por WhatsApp.`;
 $("#zonas-op .zs").insertAdjacentHTML("beforeend", zonas.map((z, i) => `<label class="zona${z.retiro ? " ancha" : ""}"><input type="radio" name="zona" value="${i}"><span>${z.nombre}</span><span>${costo(z)}</span></label>`).join(""));
 
 // ── Ficha: galería, pagos y desplegables ──
@@ -91,7 +92,7 @@ $("#minis").addEventListener("click", (e) => { const b = e.target.closest("butto
 
 // Respuestas: un renglón por dato. "- " arma puntos, "*...*" destaca, {salsas} y {zonas} arman la lista con precios
 const precios = (l) => `<ul class="precios">${l.map((x) => `<li><span>${x.nombre}</span><span>${plata(x.precio)}</span></li>`).join("")}</ul>`;
-const auto = (t) => t.replace("{retiro}", AUMI.retiro).replace("{horario}", AUMI.horario).replace("{alias}", pagos.alias).replace(/^\*(.+)\*$/, "<b>$1</b>");
+const auto = (t) => t.replace("{retiro}", AUMI.retiro).replace("{dias}", AUMI.dias).replace("{horario}", AUMI.horario).replace("{alias}", pagos.alias).replace(/^\*(.+)\*$/, "<b>$1</b>");
 const respuesta = (r) => [].concat(r).map((t) => t === "{salsas}" ? precios(salsas) : t === "{zonas}" ? precios(AUMI.zonas) : t.startsWith("- ") ? `<li>${auto(t.slice(2))}</li>` : `<p>${auto(t)}</p>`).join("").replace(/(?:<li>(?:(?!<\/li>|<span>).)*<\/li>)+/g, (l) => (l.includes("<span>") ? l : `<ul class="puntos">${l}</ul>`));
 const acordeon = (xs) => xs.map((x) => `<details><summary>${x.p}</summary><div class="resp">${respuesta(x.r)}</div></details>`).join("");
 $("#info").innerHTML = acordeon(box.info);
